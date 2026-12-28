@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>등대 근무 지침 테이프</title>
+<meta name="claude:search" content="1인칭 아날로그 호러 게임. 1987년 VHS 교육 테이프 화면 속 등대에서 주위를 둘러보며 배에는 빛을 비추고, 배가 아닌 것은 비추지 않으며 새벽 6시까지 버틴다. 등대지기 공포 게임.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%}
+body{background:#000;color:#d8d8cc;font:15px/1.7 'Nanum Gothic Coding',monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;user-select:none;-webkit-user-select:none;overflow:hidden}
+#wrap{position:relative;width:min(100vw,calc((100vh - 80px)*4/3),900px);aspect-ratio:4/3}
+canvas{width:100%;height:100%;touch-action:none;cursor:grab}
+#wrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0006 2px 3px),radial-gradient(#0000 55%,#000d)}
+#ov{position:absolute;inset:0;z-index:2;display:flex;background:#061a7acc;padding:14px;overflow:auto;text-align:center;font-size:clamp(11px,2.6vw,15px)}
+#ov[hidden]{display:none}
+#panel{margin:auto}
+h1{font-size:1.7em;text-shadow:2px 0 #f36,-2px 0 #3df;margin-bottom:8px}
+p{margin-bottom:8px}
+button{font:inherit;background:#111;color:#d8d8cc;border:2px solid #777;padding:6px 18px;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid #fff}
+#bar{display:flex;gap:10px}
+</style></head><body>
+<div id="wrap"><canvas id="c" width="640" height="480" aria-label="등대 창밖"></canvas><div id="ov"><div id="panel"></div></div></div>
+<div id="bar"><button id="lamp">등불 끄기</button><button id="snd">소리 끄기</button></div>
+<script>
+const $=s=>document.querySelector(s),cv=$('#c'),g=cv.getContext('2d'),TAU=Math.PI*2,DUR=240;
+const rnd=(a,b)=>a+Math.random()*(b-a),norm=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const noise=document.createElement('canvas');noise.width=160;noise.height=120;const ng=noise.getContext('2d'),img=ng.createImageData(160,120);
+let mode='menu',t,view,lamp=true,lives,ships,mims,win,nS,nM,nW,msg='',msgT=0,scare=0,saved,keys={},drag=null,now=0,ac,out,mute=false,hiss,said;
+
+function audio(){if(ac){ac.resume();return}try{ac=new AudioContext()}catch(e){return}out=ac.createGain();out.gain.value=mute?0:1;out.connect(ac.destination);
+ for(const f of[41,43.5]){const o=ac.createOscillator(),a=ac.createGain();o.type='sawtooth';o.frequency.value=f;a.gain.value=.025;o.connect(a).connect(out);o.start()}
+ const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ hiss=b;const s=ac.createBufferSource(),a=ac.createGain();s.buffer=b;s.loop=true;a.gain.value=.012;s.connect(a).connect(out);s.start(
